@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment variables — NEVER commit these
+.env
+*/.env
+
+# Build output
+dist/
+*/dist/
+build/
+*/build/
+
+# SQLite database (contains seeded data, regenerate with npm run seed)
+*.db
+*.db-shm
+*.db-wal
+
+# Vite cache
+.vite/
+*/.vite/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
