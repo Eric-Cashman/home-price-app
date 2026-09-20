@@ -1,4 +1,4 @@
-# HomeScope — Housing Market Tracker
+# Home Price App — Housing Market Tracker
 
 A full-stack app to explore housing prices, trends, predictions, and neighborhood comparisons across major US and Canadian cities. Real-time data from FRED (US Federal Reserve) and Statistics Canada, with currency conversion (USD/CAD).
 
