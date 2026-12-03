@@ -21,12 +21,12 @@ For this final project, our team created a formal test plan and applied **static
 
 | Deliverable | File / Location | Owner |
 | :--- | :--- | :--- |
-| Test Plan | [`docs/TEST_PLAN.md`](./docs/TEST_PLAN.md) | [Partner Name] |
+| Test Plan | [`docs/TEST_PLAN.md`](./docs/TEST_PLAN.md) | Eric & Amde |
 | Static Testing Report & Fixes | [`docs/STATIC_TESTING.md`](./docs/STATIC_TESTING.md) | Eric Cashman |
 | Black-Box Testing Report | [`docs/BLACK_BOX_TESTING.md`](./docs/BLACK_BOX_TESTING.md) | Eric Cashman |
-| White-Box Testing & Coverage | [`docs/WHITE_BOX_TESTING.md`](./docs/WHITE_BOX_TESTING.md) | [Partner Name] |
-| Defect Reports | [`docs/DEFECT_REPORTS.md`](./docs/DEFECT_REPORTS.md) | [Partner Name] |
-| AI-Assisted Testing Log | [`docs/AI_TESTING_LOG.md`](./docs/AI_TESTING_LOG.md) | Both Partners |
+| White-Box Testing & Coverage | [`docs/WHITE_BOX_TESTING.md`](./docs/WHITE_BOX_TESTING.md) | Amde Wubshet |
+| Defect Reports | [`docs/DEFECT_REPORTS.md`](./docs/DEFECT_REPORTS.md) | Amde Wubshet |
+| AI-Assisted Testing Log | [`docs/AI_TESTING_LOG.md`](./docs/AI_TESTING_LOG.md) | Eric & Amde |
 | Presentation Slides & Partner Summary | [`docs/`](./docs/) | Both Partners |
 
 ---
