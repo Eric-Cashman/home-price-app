@@ -1,7 +1,7 @@
 import request from 'supertest';
 import { describe, test, expect, vi, afterEach } from 'vitest';
-import { app } from './src/index';
-import { fetchFredData } from './src/fred';
+import { app } from './index';
+import { fetchFredData } from './fred';
 
 describe('GET /api/fred/:cityName white-box branches', () => {
   afterEach(() => {
