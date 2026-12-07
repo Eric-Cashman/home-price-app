@@ -1,6 +1,6 @@
 # Test Plan — Home Price App (AD361 Final Project)
 
-**Repository:** https://github.com/mikyiu/AD361-FINAL  
+**Repository:** https://github.com/Eric-Cashman/home-price-app 
 **Partners:** Amde Wubshet, Eric Cashman  
 **Target Completion:** December 16, 2026  
 
