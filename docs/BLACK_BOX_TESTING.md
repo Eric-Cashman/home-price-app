@@ -1,6 +1,6 @@
 # Black-Box Testing Report — Home Price App
 
-**Repository:** https://github.com/Eric-Cashman/home-price-app
+**Repository:** https://github.com/Eric-Cashman/home-price-app  
 **Tester:** Eric Cashman  
 **Date:** December 2, 2026  
 **Environment:** Local Node.js v22 (`http://localhost:3001`), React/Vite (`http://localhost:5173`), Seeded SQLite Database  
@@ -62,7 +62,7 @@ Inputs were selected at, below, and above the valid numeric ID boundaries, plus 
 ![Equivalence Partitioning search results](./screenshots/bb-ep-search.png)
 
 ### Boundary Value Analysis — Neighborhood IDs (`BB-05` to `BB-08`)
-![Boundary Value Analysis ID results](./screenshots/bb-bva-ids.png)
+![Boundary Value Analysis ID results](./screenshots/bb-bva-ids.jpg)
 
 ### UI Currency Conversion — USD vs. CAD (`BB-09`)
 ![Seattle pricing in USD](./screenshots/currency1.png)
