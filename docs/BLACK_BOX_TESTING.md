@@ -52,3 +52,19 @@ Inputs were selected at, below, and above the valid numeric ID boundaries, plus 
 ## 3. Observations & Notes
 
 - **Graceful Error Handling:** All invalid boundary and type inputs (`0`, `999999`, `abc`) returned `404 Not Found` with a consistent JSON payload (`{"error":"No price data found"}`) rather than an unhandled `500 Internal Server Error`.
+- **Minor Improvement Opportunity:** For `BB-08` (`:id = abc`), validating that `:id` is a positive integer before querying SQLite and returning `400 Bad Request` would make the API contract even stricter.
+
+---
+
+## 4. Test Execution Evidence
+
+### Equivalence Partitioning — City Search (`BB-01` to `BB-04`)
+![Equivalence Partitioning search results](./screenshots/bb-ep-search.png)
+
+### Boundary Value Analysis — Neighborhood IDs (`BB-05` to `BB-08`)
+![Boundary Value Analysis ID results](./screenshots/bb-bva-ids.png)
+
+### UI Currency Conversion — USD vs. CAD (`BB-09`)
+![Seattle pricing in USD](./screenshots/currency1.png)
+
+![Seattle pricing in CAD](./screenshots/currency2.png)
