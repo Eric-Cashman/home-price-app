@@ -2,7 +2,7 @@
 
 **Repository:** https://github.com/Eric-Cashman/home-price-app
 **Team Members:** Amde Wubshet, Eric Cashman  
-**AI Tools Used:** Gemini (Eric), Gemini (Amde)  
+**AI Tools Used:** Gemini (Eric), Gemini (Amde).  
 
 ---
 
