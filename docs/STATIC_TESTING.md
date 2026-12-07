@@ -1,6 +1,6 @@
 # Static Testing Report — Home Price App
 
-**Repository:** https://github.com/mikyiu/AD361-FINAL  
+**Repository:** https://github.com/Eric-Cashman/home-price-app
 **Reviewers:** Eric Cashman  
 **Date:** December 1, 2026  
 

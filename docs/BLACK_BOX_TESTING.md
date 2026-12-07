@@ -1,6 +1,6 @@
 # Black-Box Testing Report — Home Price App
 
-**Repository:** https://github.com/mikyiu/Home-Price-Testing-AD361-FINAL  
+**Repository:** https://github.com/Eric-Cashman/home-price-app
 **Tester:** Eric Cashman  
 **Date:** December 2, 2026  
 **Environment:** Local Node.js v22 (`http://localhost:3001`), React/Vite (`http://localhost:5173`), Seeded SQLite Database  

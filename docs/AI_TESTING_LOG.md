@@ -1,0 +1,48 @@
+# AI-Assisted Testing Log — Home Price App
+
+**Repository:** https://github.com/Eric-Cashman/home-price-app
+**Team Members:** Amde Wubshet, Eric Cashman  
+**AI Tools Used:** Gemini (Eric), Gemini (Amde)  
+
+---
+
+## 1. AI Usage Log
+
+| Entry ID | Owner | Testing Phase | Task / Prompt Summary | AI Output | Human Verification & Adjustments |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| AI-01 | Eric | Environment / Setup | Troubleshoot `better-sqlite3` native build failure on Node.js v22 and resolve `package-lock.json` conflicts | Recommended upgrading `better-sqlite3` to `v13.2.0` and regenerating the lockfile via `npm install` | Ran `npm install` locally, verified backend compiled and started cleanly on `http://localhost:3001` |
+| AI-02 | Eric | Static Testing | Review ESLint unused-variable errors in `backend/src/statcan.ts` and `backend/src/fred.ts` | Suggested refactoring patterns to remove 5 unused variables and dead code paths without disabling lint rules | Applied edits in VS Code, re-ran `npx eslint src` and `npx tsc --noEmit` to confirm 0 errors/warnings, and captured Before/After screenshots |
+| AI-03 | Eric | Black-Box Testing | Design Equivalence Partitioning (EP) and Boundary Value Analysis (BVA) test cases for REST endpoints | Generated 4 EP search partitions (`Seattle`, `Toronto`, `Atlantis`, `""`) and 4 BVA neighborhood ID cases (`1`, `0`, `999999`, `abc`) plus `curl.exe` commands | Executed all 8 `curl.exe` requests locally; caught an initial `404` on ID `1` caused by an unseeded local SQLite DB, ran `npm run seed`, and re-verified all responses |
+| AI-04 | Amde | Black-Box Testing (UI) | [e.g., Generate UI test cases for currency toggle / property type filters] | [Summary of AI-generated UI test steps] | [Manually tested on `http://localhost:5173` and verified results] |
+| AI-05 | Amde | White-Box Testing | [e.g., Generate Vitest unit tests for price calculation / fallback logic] | [Summary of AI-generated test cases] | [How tests were run, debugged, or adjusted to pass and hit coverage targets] |
+| AI-06 | Amde | Defect Management | [e.g., Draft defect report reproduction steps or root-cause analysis] | [Summary of AI output] | [How the bug was reproduced and verified manually] |
+
+---
+
+## 2. Reflection: AI Strengths & Limitations
+
+### What AI Did Well
+- **Test Design Speed:** Quickly structured formal Equivalence Partitioning and Boundary Value Analysis tables so we could focus on executing and verifying edge cases.
+- **Debugging Boilerplate & Tooling:** Accelerated troubleshooting for Node 22 native module errors, ESLint cleanup, and Git fork/merge workflows.
+- **Documentation Formatting:** Helped organize test matrices, Markdown reports, and presentation slides cleanly.
+
+### Where Human Oversight Was Required
+- **Local Environment State:** AI could not see our local filesystem or unseeded SQLite database; manual execution was required to catch why `/api/prices/neighborhood/1` initially returned `404`.
+- **Verification of Actual Results:** Every HTTP status code, JSON payload, and UI currency conversion had to be executed and verified manually to ensure the reports reflected real system behavior rather than assumed outputs.
+- **Amde's Takeaway:** [Add 1–2 sentences on what needed manual verification or correction during UI, White-Box, or Defect testing.]
+
+---
+
+## 3. Prompt & Verification Evidence
+
+### AI-01 — Node 22 / `better-sqlite3` Setup (Eric)
+![AI-01 Prompt and Response](./screenshots/ai-01-setup.png)
+
+### AI-02 — ESLint & TypeScript Static Cleanup (Eric)
+![AI-02 Prompt and Response](./screenshots/ai-02-static.png)
+
+### AI-03 — EP & BVA Black-Box Test Design (Eric)
+![AI-03 Prompt and Response](./screenshots/ai-03-blackbox.png)
+
+### AI-04 to AI-06 — UI, White-Box & Defect Management (Amde)
+*(Amde to add screenshots or links to prompt evidence here.)*

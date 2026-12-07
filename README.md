@@ -1,7 +1,6 @@
 # Home Price App — AD361 Software Testing Final Project
 
-**Repository:** https://github.com/mikyiu/Home-Price-Testing-AD361-FINAL  
-**Original Project:** Forked from `Eric-Cashman/home-price-app`  
+**Repository:** https://github.com/Eric-Cashman/home-price-app  
 **Team Members:** Amde Wubshet, Eric Cashman    
 **Course:** AD361 — Software Testing  
 
