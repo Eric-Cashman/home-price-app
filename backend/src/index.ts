@@ -6,7 +6,7 @@ import neighborhoodsRouter from './routes/neighborhoods';
 import pricesRouter from './routes/prices';
 import fredRouter from './routes/fred';
 
-const app = express();
+export const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(cors());
