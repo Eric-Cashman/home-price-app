@@ -62,7 +62,7 @@ Inputs were selected at, below, and above the valid numeric ID boundaries, plus 
 ![Equivalence Partitioning search results](./screenshots/bb-ep-search.png)
 
 ### Boundary Value Analysis — Neighborhood IDs (`BB-05` to `BB-08`)
-![Boundary Value Analysis ID results](./screenshots/bb-bva-ids.jpg)
+![Boundary Value Analysis ID results](./screenshots/bb-bva-ids.png)
 
 ### UI Currency Conversion — USD vs. CAD (`BB-09`)
 ![Seattle pricing in USD](./screenshots/currency1.png)
