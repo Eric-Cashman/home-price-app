@@ -1,43 +1,67 @@
-# Home Price App — Housing Market Tracker
+# Home Price App — AD361 Software Testing Final Project
 
-A full-stack app to explore housing prices, trends, predictions, and neighborhood comparisons across major US and Canadian cities. Real-time data from FRED (US Federal Reserve) and Statistics Canada, with currency conversion (USD/CAD).
+**Repository:** https://github.com/mikyiu/Home-Price-Testing-AD361-FINAL  
+**Original Project:** Forked from `Eric-Cashman/home-price-app`  
+**Team Members:** Amde Wubshet, Eric Cashman    
+**Course:** AD361 — Software Testing  
 
-## Stack
+## Project Description & Features Under Test
 
-- **Frontend**: React 18 + TypeScript + Vite + Recharts
-- **Backend**: Node.js + Express + TypeScript + SQLite (better-sqlite3)
-- **Data**: FRED API (US cities) + Statistics Canada WDS API (Canadian cities)
+**Home Price App** is a full-stack housing market tracker for exploring home prices, historical trends, 12-month forecasts, and neighborhood comparisons across 72+ US and Canadian cities. It combines seeded SQLite data with live economic feeds from FRED (Federal Reserve Economic Data) and Statistics Canada, along with real-time USD/CAD currency conversion.
+
+For this final project, our team created a formal test plan and applied **static testing**, **black-box testing**, **white-box testing**, **defect management**, and **AI-assisted testing** to verify:
+- City search and regional quick-pick discovery
+- Neighborhood pricing, 3x estimated annual income, and USD/CAD currency conversion (`1 USD = 1.36 CAD`)
+- Historical price trends (MoM / YoY), best-month-to-buy analysis, and 12-month price forecasts
+- Backend REST API validation and fallback behavior when external FRED or Statistics Canada APIs are unavailable
+
+---
+
+## Testing Documentation & Deliverables
+
+| Deliverable | File / Location | Owner |
+| :--- | :--- | :--- |
+| Test Plan | [`docs/TEST_PLAN.md`](./docs/TEST_PLAN.md) | Eric & Amde |
+| Static Testing Report & Fixes | [`docs/STATIC_TESTING.md`](./docs/STATIC_TESTING.md) | Eric Cashman |
+| Black-Box Testing Report | [`docs/BLACK_BOX_TESTING.md`](./docs/BLACK_BOX_TESTING.md) | Eric Cashman |
+| White-Box Testing & Coverage | [`docs/WHITE_BOX_TESTING.md`](./docs/WHITE_BOX_TESTING.md) | Amde Wubshet |
+| Defect Reports | [`docs/DEFECT_REPORTS.md`](./docs/DEFECT_REPORTS.md) | Amde Wubshet |
+| AI-Assisted Testing Log | [`docs/AI_TESTING_LOG.md`](./docs/AI_TESTING_LOG.md) | Eric & Amde |
+| Presentation Slides & Partner Summary | [`docs/`](./docs/) | Both Partners |
+
+---
+
+## Tech Stack
+
+- **Frontend:** React 18 + TypeScript + Vite + Recharts
+- **Backend:** Node.js + Express + TypeScript + SQLite (`better-sqlite3`)
+- **Data Sources:** FRED API (US cities) + Statistics Canada WDS API (Canadian cities)
+- **Testing & Analysis Tools:** ESLint (`typescript-eslint`), TypeScript Compiler (`tsc --noEmit`), Vitest, `curl`, Browser DevTools
+
+---
 
 ## Getting Started
 
 ### 1. Install dependencies
-
 ```bash
-# From the repo root
 cd backend && npm install
 cd ../frontend && npm install
 ```
 
 ### 2. Set up environment variables
-
-#### Backend (.env)
-
 ```bash
 cd backend
 cp .env.example .env
 ```
 
-Edit `backend/.env` and add your **FRED API key** (get it free at [https://fredaccount.stlouisfed.org/apikey](https://fredaccount.stlouisfed.org/apikey)):
-
+Edit `backend/.env` and add your free FRED API key (https://fredaccount.stlouisfed.org/apikey):
 ```env
 FRED_API_KEY=your_api_key_here
 PORT=3001
 ```
-
-**Note:** Statistics Canada data (Canadian cities) works without a key. FRED key is optional—the app will fall back to seeded data if unavailable.
+*Note: Statistics Canada data works without an API key. The FRED key is optional—the app falls back to seeded SQLite data if unavailable.*
 
 ### 3. Start the backend
-
 ```bash
 cd backend
 npm run dev
@@ -45,174 +69,66 @@ npm run dev
 ```
 
 ### 4. Start the frontend (in a separate terminal)
-
 ```bash
 cd frontend
 npm run dev
 # Runs on http://localhost:5173
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open `http://localhost:5173` in your browser.
 
-## Features
+---
 
-### Search & Discovery
-- **City search** — autocomplete across 72+ US and Canadian cities
-- **Quick-pick buttons** — pre-organized by metro region (Seattle/Eastside, Bay Area, Toronto, Vancouver, Tech Hubs)
+## Application Features
 
-### Price Insights
-- **Live price dashboard** — current median price, $/sqft, days on market, inventory, homes sold
-- **Estimated annual income** — recommended income to afford the home (3x rule)
-- **Trend indicators** — month-over-month and year-over-year % change with directional badges
-- **Price history chart** — 3 years of data + 12-month AI forecast (linear regression + seasonal adjustment)
+- **Search & Discovery:** Autocomplete across 72+ US and Canadian cities plus regional quick-pick buttons (Seattle/Eastside, Bay Area, Toronto, Vancouver, Tech Hubs).
+- **Price Insights:** Median price, $/sqft, days on market, inventory, homes sold, 3x recommended annual income, MoM/YoY trend badges, and a 3-year history + 12-month forecast chart.
+- **Market Analysis:** Sortable neighborhood comparison table and bar chart, best-month-to-buy calculator, and single-family/townhome/condo breakdown.
+- **Real-Time Data:** Live US median listing prices via FRED (Realtor.com) and Canadian NHPI estimates via Statistics Canada WDS.
+- **Convenience:** Real-time USD/CAD currency toggle (`1 USD = 1.36 CAD`) and dark theme UI.
 
-### Market Analysis
-- **Neighborhood comparison** — bar chart + sortable table with price rankings
-- **Best month to buy** — calculated from historical price + inventory patterns
-- **Property type breakdown** — prices by single family, townhome, condo with individual trends
-- **Predictions** — savings opportunity analysis for buying at peak vs. low months
-
-### Real-Time Data
-- **FRED (US cities)** — live median listing prices from Federal Reserve Economic Data via Realtor.com
-- **Statistics Canada (Canadian cities)** — estimated prices from New Housing Price Index (NHPI)
-- **Market metadata** — days on market, active listings, inventory counts
-
-### Convenience
-- **Currency toggle** — switch between USD and CAD (all prices convert in real-time, 1 USD = 1.36 CAD)
-- **Dark theme** — modern, easy-on-the-eyes interface
-
-## Data Sources
-
-### FRED (US Cities)
-- **Provider**: St. Louis Federal Reserve (free API)
-- **Data**: Median listing prices via Realtor.com
-- **Coverage**: 50+ US metros
-- **Update frequency**: Monthly
-- **Setup**: Add your free API key to `backend/.env`
-
-### Statistics Canada (Canadian Cities)
-- **Provider**: Statistics Canada WDS API (free, no key required)
-- **Data**: New Housing Price Index (NHPI) estimates
-- **Coverage**: 20+ Canadian metros
-- **Update frequency**: Monthly
-- **Setup**: No configuration needed; uses synthetic fallback if API is unavailable
+---
 
 ## API Endpoints
 
 | Method | Path | Description |
-|--------|------|-------------|
-| GET | `/api/cities/search?q=` | Search cities (name, state, country) |
-| GET | `/api/neighborhoods?cityId=` | Get all neighborhoods for a city |
-| GET | `/api/prices/neighborhood/:id` | Full detail: current price, history, predictions, property types |
-| GET | `/api/prices/city/:cityId` | Summary for all neighborhoods in a city |
-| GET | `/api/fred/:cityName` | Live market data from FRED or StatCan |
+| :--- | :--- | :--- |
+| `GET` | `/api/cities/search?q=` | Search cities by name, state, or country |
+| `GET` | `/api/neighborhoods?cityId=` | Get all neighborhoods for a city |
+| `GET` | `/api/prices/neighborhood/:id` | Full detail: current price, history, predictions, property types |
+| `GET` | `/api/prices/city/:cityId` | Summary for all neighborhoods in a city |
+| `GET` | `/api/fred/:cityName` | Live market data from FRED (US) or StatCan (CA) |
 
 ### Example Requests
+```bash
+curl "http://localhost:3001/api/cities/search?q=seattle"
+curl "http://localhost:3001/api/neighborhoods?cityId=1"
+curl "http://localhost:3001/api/prices/neighborhood/1"
+curl "http://localhost:3001/api/fred/Seattle"
+```
+
+---
+
+## Database Schema & Seeded Data
+
+Seeded SQLite dataset covers **72 cities** (36 US, 36 Canadian) × **6 neighborhoods** × **36 months** (Jan 2023 – Dec 2025) across **3 property types** (`single_family`, `townhome`, `condo`):
+- **`cities`**: `id`, `name`, `state`, `state_code`, `country`
+- **`neighborhoods`**: `id`, `city_id`, `name`
+- **`price_history`**: `neighborhood_id`, `year`, `month`, `median_price`, `avg_price_sqft`, `days_on_market`, `inventory_count`, `homes_sold`
+- **`property_type_history`**: `neighborhood_id`, `property_type`, `year`, `month`, `median_price`, `avg_price_sqft`
+- **`predictions`**: `neighborhood_id`, `year`, `month`, `predicted_price`, `confidence`
+
+---
+
+## Building
 
 ```bash
-# Search for Seattle
-curl http://localhost:3001/api/cities/search?q=seattle
+# Build frontend (output: frontend/dist/)
+cd frontend && npm run build
 
-# Get neighborhoods in Seattle (cityId from search)
-curl http://localhost:3001/api/neighborhoods?cityId=1
-
-# Get detailed pricing for a neighborhood
-curl http://localhost:3001/api/prices/neighborhood/1
-
-# Get live FRED/StatCan data
-curl http://localhost:3001/api/fred/Seattle
+# Build backend (output: backend/dist/)
+cd backend && npm run build
 ```
-
-## Database Schema
-
-### cities
-- `id` — unique identifier
-- `name` — city name
-- `state` — state/province
-- `state_code` — abbreviation
-- `country` — US or CA
-
-### neighborhoods
-- `id` — unique identifier
-- `city_id` — foreign key to cities
-- `name` — neighborhood name
-
-### price_history
-- `neighborhood_id` — foreign key
-- `year`, `month` — date
-- `median_price` — median home price
-- `avg_price_sqft` — price per square foot
-- `days_on_market` — average days on market
-- `inventory_count` — active listings
-- `homes_sold` — sales volume
-
-### property_type_history
-- `neighborhood_id` — foreign key
-- `property_type` — 'single_family', 'townhome', 'condo'
-- `year`, `month` — date
-- `median_price` — median by type
-- `avg_price_sqft` — price/sqft by type
-- ... (trend and market metrics)
-
-### predictions
-- `neighborhood_id` — foreign key
-- `year`, `month` — forecast date
-- `predicted_price` — AI forecast
-- `confidence` — prediction confidence level
-
-## Seeded Data
-
-**72 cities** × **6 neighborhoods** × **36 months** (Jan 2023 – Dec 2025) + **3 property types** per month:
-
-**US Cities (36 total)**: Seattle, Bellevue, Redmond, Kirkland, Sammamish, Issaquah, Mercer Island, Bothell, Renton, San Francisco, San Jose, Palo Alto, Menlo Park, Mountain View, Cupertino, Sunnyvale, Fremont, Berkeley, Denver, New York, Portland, Boston, Austin, Chicago, San Diego, Los Angeles, ...
-
-**Canadian Cities (36 total)**: Toronto, Mississauga, Brampton, Oakville, Markham, Waterloo, Kitchener, Burlington, Vancouver, Burnaby, Surrey, Richmond, Coquitlam, North Vancouver, West Vancouver, ...
-
-## Building & Deployment
-
-### Build frontend
-
-```bash
-cd frontend
-npm run build
-# Output: dist/
-```
-
-### Build backend
-
-```bash
-cd backend
-npm run build
-# Output: dist/
-```
-
-## Environment Variables
-
-### Backend (`backend/.env`)
-
-```env
-# FRED API Key (get free from https://fredaccount.stlouisfed.org/apikey)
-FRED_API_KEY=your_api_key_here
-
-# Server port
-PORT=3001
-```
-
-### Frontend (Vite)
-
-Frontend uses Vite's default proxy (configured in `vite.config.ts`) to forward API requests to `http://localhost:3001`.
-
-## Contributing
-
-Feel free to fork, extend, and customize. Some ideas:
-
-- Add more cities to the seed data
-- Integrate additional data sources (Zillow, Redfin, local MLS)
-- Improve forecast accuracy with ML models
-- Add rental market data
-- Export neighborhoods to CSV/PDF
-- User accounts & favorites
 
 ## License
-
 MIT
