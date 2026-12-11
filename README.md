@@ -3,6 +3,7 @@
 **Repository:** https://github.com/Eric-Cashman/home-price-app  
 **Team Members:** Amde Wubshet, Eric Cashman    
 **Course:** AD361 — Software Testing  
+**FINAL PRESENTATION SLIDES:** https://docs.google.com/presentation/d/1bRLV3rB3Yu3SUo2R3ssFXkwgb3MhHgE2ihzzIP5zADY/edit?usp=sharing
 
 ## Project Description & Features Under Test
 
