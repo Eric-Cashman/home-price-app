@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, test, expect } from 'vitest';
 
 const USD_TO_CAD_RATE = 1.36;
 const INCOME_MULTIPLIER = 3;
@@ -21,12 +21,12 @@ function estimateRequiredIncome(homePrice: number): number {
 }
 
 describe('White-box branch & financial logic: USD/CAD (1.36) & 3x income', () => {
-  it('keeps price unchanged in USD branch', () => {
+  test('keeps price unchanged in USD branch', () => {
     const result = convertPrice(500000, 'USD');
     expect(result).toBe(500000);
   });
 
-  it('converts price using 1.36 rate and rounds cleanly in CAD branch', () => {
+  test('converts price using 1.36 rate and rounds cleanly in CAD branch', () => {
     const result = convertPrice(500000, 'CAD');
     expect(result).toBe(680000);
 
@@ -34,12 +34,12 @@ describe('White-box branch & financial logic: USD/CAD (1.36) & 3x income', () =>
     expect(rounded).toBe(619555);
   });
 
-  it('returns 0 when converting zero or negative prices', () => {
+  test('returns 0 when converting zero or negative prices', () => {
     expect(convertPrice(0, 'CAD')).toBe(0);
     expect(convertPrice(-10000, 'USD')).toBe(0);
   });
 
-  it('calculates required annual income using the 3x rule', () => {
+  test('calculates required annual income using the 3x rule', () => {
     // If a home costs $600,000 and the rule is 3x annual income,
     // estimated needed annual income is $600,000 / 3 = $200,000.
     const neededIncome = estimateRequiredIncome(600000);
@@ -47,7 +47,7 @@ describe('White-box branch & financial logic: USD/CAD (1.36) & 3x income', () =>
     expect(neededIncome * INCOME_MULTIPLIER).toBe(600000);
   });
 
-  it('returns 0 income for zero or negative home prices', () => {
+  test('returns 0 income for zero or negative home prices', () => {
     expect(estimateRequiredIncome(0)).toBe(0);
     expect(estimateRequiredIncome(-250000)).toBe(0);
   });
