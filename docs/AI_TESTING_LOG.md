@@ -29,7 +29,7 @@
 ### Where Human Oversight Was Required
 - **Local Environment State:** AI could not see our local filesystem or unseeded SQLite database; manual execution was required to catch why `/api/prices/neighborhood/1` initially returned `404`.
 - **Verification of Actual Results:** Every HTTP status code, JSON payload, and UI currency conversion had to be executed and verified manually to ensure the reports reflected real system behavior rather than assumed outputs.
-- **Amde's Takeaway:** [Add 1–2 sentences on what needed manual verification or correction during UI, White-Box, or Defect testing.]
+- **Amde's Takeaway:** AI-generated test cases and reports gave a fast starting point, but manual verification was still needed to confirm real browser UI behavior, check actual Vitest/V8 coverage execution in the local environment, and ensure app exports, jsdom/setupTests.ts config, and defect details matched the merged codebase.
 
 ---
 
@@ -44,5 +44,11 @@
 ### AI-03 — EP & BVA Black-Box Test Design (Eric)
 ![AI-03 Prompt and Response](./screenshots/ai-03-blackbox.png)
 
-### AI-04 to AI-06 — UI, White-Box & Defect Management (Amde)
-*(Amde to add screenshots or links to prompt evidence here.)*
+### AI-04 - Blackbox UI Testing (Amde)
+![AI-04 Prompt and Response](./screenshots/AI-04.PNG)
+
+### AI-05 - Whitebox Unit Testing (Amde)
+![AI-05 Prompt and Response](./screenshots/AI-05.PNG)
+
+### AI-06 - Defect Testing (Amde)
+![AI-06 Prompt and Response](./screenshots/AI-06.PNG)
